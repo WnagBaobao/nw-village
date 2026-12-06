@@ -12,6 +12,6 @@ Mine is a generation that witnessed enormous change: as a child I saw oxen and h
 
 But over the last ten years or so, I have grown increasingly tired, and increasingly miss the slow life captured in the line "I pluck chrysanthemums by the eastern fence, and gaze at the southern mountain at ease." I do not want to stay in a high-pressure, hyper-competitive rat race forever, and so this site was born — a place to share my feelings, reading, technology and insights, and to introduce some products and services I believe in, earning a decent income along the way.
 
-If you feel the same way I do, or want to talk about how to live a more peaceful life, please write to me: **wnagbaobao@hotmail.com**. Friends overseas who want to introduce their products and services to Chinese users, and friends in China who want to bring their products, technology and services to overseas markets, can all reach me at this address.
+If you feel the same way I do, or want to talk about how to live a more peaceful life, please write to me: [wnagbaobao@hotmail.com](mailto:wnagbaobao@hotmail.com). Friends overseas who want to introduce their products and services to Chinese users, and friends in China who want to bring their products, technology and services to overseas markets, can all reach me at this address.
 
 Thank you for reading this far. May your life be happy, peaceful and gentle.
