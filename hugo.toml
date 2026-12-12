@@ -11,6 +11,13 @@ defaultContentLanguageInSubdir = false   # 中文在根路径，英文在 /en/
 [params]
   author = "NW Village"
 
+  # giscus 评论（基于 GitHub Discussions）
+  [params.giscus]
+    repo = "WnagBaobao/nw-village"
+    repoID = "R_kgDOV3ifrg"
+    category = "Announcements"
+    categoryID = "DIC_kwDOV3ifrs4DNSBz"
+
 # ---------- 中文（默认语言）----------
 [languages]
   [languages.zh]
