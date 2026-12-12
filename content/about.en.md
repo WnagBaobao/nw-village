@@ -2,6 +2,10 @@
 title: "About"
 ---
 
+![My home village after snow](/images/home-village-snow.jpg)
+
+*My home village after snow.*
+
 *This About page was written with the help of AI. I will write it myself in the future.*
 
 I am the author of this site. I was born in a medium-sized village in northwest China. At the village entrance there is a large canal that splits this village and the two villages opposite it into a northern and a southern part — that is my earliest image of "home."
