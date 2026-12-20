@@ -79,7 +79,7 @@
   </main>
 
   <footer class="site">
-    <div class="wrap">{{ with .Site.Params.footer }}{{ . }}{{ end }}</div>
+    <div class="wrap">{{ with .Site.Params.footer }}{{ . }}{{ end }}{{ with .Site.Params.email }} <span aria-hidden="true">·</span> <a href="mailto:{{ . }}">{{ if eq $.Lang "zh" }}联系我{{ else }}Contact me{{ end }}</a>{{ end }}</div>
   </footer>
 </body>
 </html>

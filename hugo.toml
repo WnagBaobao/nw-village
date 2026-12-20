@@ -10,6 +10,7 @@ defaultContentLanguageInSubdir = false   # 中文在根路径，英文在 /en/
 
 [params]
   author = "NW Village"
+  email = "wnagbaobao@hotmail.com"
 
   # giscus 评论（基于 GitHub Discussions）
   [params.giscus]
