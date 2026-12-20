@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{/* hreflang: this page, its translation, and x-default (Chinese) */}}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
+  {{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
+  {{ end }}{{ if eq .Language.Lang "zh" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+  {{ else }}{{ range .Translations }}{{ if eq .Language.Lang "zh" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />{{ end }}{{ end }}{{ end }}
   <style>
     :root {
       --ink: #2b2b2b; --paper: #fdfbf7; --accent: #8a5a2b;
