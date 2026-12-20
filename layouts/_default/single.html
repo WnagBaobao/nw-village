@@ -4,6 +4,26 @@
   {{ if .Date }}<div class="meta">{{ .Date.Format "2006-01-02" }}</div>{{ end }}
   {{ .Content }}
 </article>
+{{ if eq .Section "posts" }}
+{{ $pages := sort (where .Site.RegularPages "Section" "posts") "Date" "desc" }}
+{{ $len := len $pages }}
+{{ if gt $len 1 }}
+<nav class="post-nav">
+  {{ range $i, $p := $pages }}
+    {{ if eq $p.RelPermalink $.RelPermalink }}
+      {{ if lt $i $len }}
+        {{ $newer := index $pages (sub $i 1) }}
+        {{ if ge $i 1 }}<a class="newer" href="{{ $newer.RelPermalink }}">← {{ if eq $.Lang "zh" }}更新的文章{{ else }}Newer post{{ end }}：{{ $newer.Title }}</a>{{ end }}
+      {{ end }}
+      {{ if lt (add $i 1) $len }}
+        {{ $older := index $pages (add $i 1) }}
+        <a class="older" href="{{ $older.RelPermalink }}">{{ if eq $.Lang "zh" }}更早的文章{{ else }}Older post{{ end }}：{{ $older.Title }} →</a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}
 {{ if and .Site.Params.giscus .Site.Params.giscus.categoryID (eq .Section "posts") }}
 <section class="comments">
   <h2>{{ if eq .Lang "zh" }}评论{{ else }}Comments{{ end }}</h2>

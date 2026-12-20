@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{/* Open Graph + Twitter Card: prefer front-matter image, else first body image, else site default */}}
+  {{ $ogImage := "/images/home-village-snow.jpg" }}
+  {{ with .Params.image }}{{ $ogImage = . }}{{ else }}
+    {{ with findRE `src="(/images/[^"]+)"` .Content 1 }}{{ $ogImage = index . 0 | replaceRE `src="([^"]+)"` "$1" }}{{ end }}
+  {{ end }}
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $ogImage | absURL }}">
+  <meta property="og:locale" content="{{ if eq .Lang "zh" }}zh_CN{{ else }}en_US{{ end }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta name="twitter:image" content="{{ $ogImage | absURL }}">
   {{/* hreflang: this page, its translation, and x-default (Chinese) */}}
   <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
   {{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
@@ -49,6 +64,13 @@
       color: var(--muted); font-size: 13px;
       padding: 20px 0 40px; text-align: center;
     }
+    .post-nav {
+      border-top: 1px solid var(--line); padding: 22px 0 8px;
+      margin: 0 0 12px; font-size: 14px; line-height: 1.9;
+    }
+    .post-nav a { display: block; text-decoration: none; }
+    .post-nav a:hover { color: var(--accent); }
+    .post-nav .older { text-align: right; }
     img { max-width: 100%; }
     blockquote {
       margin: 1.5em 0; padding: 0.2em 1.2em;
@@ -84,7 +106,7 @@
   </main>
 
   <footer class="site">
-    <div class="wrap">{{ with .Site.Params.footer }}{{ . }}{{ end }}{{ with .Site.Params.email }} <span aria-hidden="true">·</span> <a href="mailto:{{ . }}">{{ if eq $.Lang "zh" }}联系我{{ else }}Contact me{{ end }}</a>{{ end }}</div>
+    <div class="wrap">{{ with .Site.Params.footer }}{{ . }}{{ end }}{{ with .Site.Params.email }} <span aria-hidden="true">·</span> <a href="mailto:{{ . }}">{{ if eq $.Lang "zh" }}联系我{{ else }}Contact me{{ end }}</a>{{ end }} <span aria-hidden="true">·</span> <a href="{{ "/index.xml" | relLangURL }}">{{ if eq .Lang "zh" }}RSS 订阅{{ else }}RSS{{ end }}</a></div>
   </footer>
 </body>
 </html>
